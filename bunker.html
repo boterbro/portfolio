@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бункер // Выживание и задачи</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .vvodniy_abzac {
+      font-size: 17px;
+      color: #e6edf3;
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+
+    .vydelenie_idei {
+      border-left: 4px solid #238636;
+      background-color: #0d1117;
+      padding: 16px 20px;
+      margin: 20px 0;
+      border-radius: 0 6px 6px 0;
+      color: #8b949e;
+      font-style: italic;
+    }
+
+    .spisok_modul {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 15px;
+    }
+
+    .modul_kartochka {
+      background-color: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 18px;
+    }
+
+    .modul_kartochka h4 {
+      color: #7ee787;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .modul_kartochka p {
+      font-size: 14px;
+      color: #8b949e;
+      margin: 0;
+    }
+
+    .stek_spisok {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .stek_spisok li {
+      padding: 10px 0;
+      border-bottom: 1px solid #30363d;
+      font-size: 15px;
+    }
+
+    .stek_spisok span {
+      color: #58a6ff;
+      font-weight: bold;
+    }
+
+    @media screen and (max-width: 768px) {
+      .spisok_modul {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="verhnee_menu">
+    <a href="index.html" class="logo">&gt; boterbro_dev</a>
+    <nav class="ssylki_menu">
+      <a href="index.html#about">Обо мне</a>
+      <a href="index.html#projects">Проекты</a>
+      <a href="index.html#drone">FPV Сетап</a>
+    </nav>
+  </header>
+
+  <main class="stranica_proekta">
+
+    <div class="shapka_proekta">
+      <h1>Бункер — Ежедневник на выживание</h1>
+      <p class="podzagolovok_proekta">Мини-приложение внутри Telegram, где твоя дисциплина спасает героя от голода и катастроф.</p>
+      
+      <img src="images/bunker_full.jpg" alt="Бункер Mini App" class="bolshoe_foto">
+
+      <p class="vvodniy_abzac">Большинство трекеров задач быстро забрасывают: за закрытую галочку мозг не получает мгновенной награды, а за срыв дедлайнов ничего не происходит. В <strong>Бункере</strong> список дел превращается в симулятор выживания прямо внутри мессенджера.</p>
+
+      <p class="vvodniy_abzac">Связь с реальностью прямая: выполняешь запланированные дела на день — зарабатываешь монеты на провизию и снаряжение. Начинаешь лениться — персонаж голодает, ловит радиацию или погибает во время аварии в убежище. Приложение работает поверх общей базы данных основного бота.</p>
+
+      <div class="vydelenie_idei">
+        Система подстраивается под твою реальную нагрузку: чем больше дел ты накидал на день, тем дороже обходится содержание героя, но и тем выше мотивация закрыть план целиком.
+      </div>
+    </div>
+
+    <div class="polniy_blok">
+      <h3>Игровые механики и выживание</h3>
+      <div class="spisok_modul">
+        <div class="modul_kartochka">
+          <h4>1. Жизненные статы и смерть</h4>
+          <p>У персонажа есть шкалы здоровья, сытости и жажды. Если запустить показатели до нуля, герой погибает с уникальной эпитафией под причину гибели, после чего игру можно начать заново.</p>
+        </div>
+
+        <div class="modul_kartochka">
+          <h4>2. Динамические цены в магазине</h4>
+          <p>Базовый паек из еды и воды стоит 15 монет при 3 задачах и меньше. С каждой новой задачей сверх этого порога цена плавно растет, не давая легко фармить ресурсы на пустых списках.</p>
+        </div>
+
+        <div class="modul_kartochka">
+          <h4>3. 15 случайных событий</h4>
+          <p>В убежище постоянно происходят ЧП: от набега крыс и прорыва трубы до утечки радиации, пожара в щитовой или редких тайников с монетами. Вероятность выпадения балансируется автоматически.</p>
+        </div>
+
+        <div class="modul_kartochka">
+          <h4>4. Защита через инвентарь</h4>
+          <p>Заранее купленные противогаз, ремкомплект, аптечка, фонарик или ловушка срабатывают автоматически и спасают от конкретного бедствия без потери здоровья и припасов.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="polniy_blok">
+      <h3>Инструменты планирования</h3>
+      <ul>
+        <li><strong>Гибкий календарь:</strong> ведение списка дел по дням, разбивка больших целей на подзадачи, выделение приоритетов и ручная сортировка.</li>
+        <li><strong>Контроль долгов:</strong> отдельный экран для разбора просроченных задач, живой счетчик прогресса за день и бонусы за полное закрытие плана.</li>
+        <li><strong>Уведомления и аналитика:</strong> напоминания от бота в личные сообщения, графики продуктивности за неделю и история всех пережитых катастроф.</li>
+      </ul>
+    </div>
+
+    <div class="polniy_blok">
+      <h3>Стек технологий и защита</h3>
+      <ul class="stek_spisok">
+        <li><span>Серверная часть:</span> Python и FastAPI для расчета экономики, генерации событий и работы API.</li>
+        <li><span>Клиентская часть:</span> React и Vite, адаптированные под интерфейс Telegram WebApp.</li>
+        <li><span>Хранение данных:</span> единая база SQLite с поддержкой миграции от основного бота.</li>
+        <li><span>Безопасность:</span> криптографическая проверка подписи сессии Telegram через HMAC-SHA256 на сервере.</li>
+      </ul>
+    </div>
+
+    <div class="panel_knopok">
+      <a href="index.html#projects" class="knopka_nazad">&larr; Назад к проектам</a>
+      <a href="https://github.com" target="_blank" class="knopka_git">Открыть репозиторий Бункера на GitHub &rarr;</a>
+    </div>
+
+  </main>
+
+  <footer class="podval">
+    <span>&copy; 2026 boterbro</span>
+  </footer>
+
+</body>
+</html>

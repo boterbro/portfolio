@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motivi // Трекер тренировок и массы</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .vvodka_tekst {
+      font-size: 17px;
+      color: #e6edf3;
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+
+    .principy_blok {
+      border-left: 4px solid #238636;
+      background-color: #0d1117;
+      padding: 16px 20px;
+      margin: 20px 0;
+      border-radius: 0 6px 6px 0;
+      color: #8b949e;
+      font-style: italic;
+    }
+
+    .setka_funkciy {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 15px;
+    }
+
+    .karta_funkcii {
+      background-color: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 18px;
+    }
+
+    .karta_funkcii h4 {
+      color: #7ee787;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .karta_funkcii p {
+      font-size: 14px;
+      color: #8b949e;
+      margin: 0;
+    }
+
+    .arhitektura_spisok {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .arhitektura_spisok li {
+      padding: 10px 0;
+      border-bottom: 1px solid #30363d;
+      font-size: 15px;
+    }
+
+    .arhitektura_spisok span {
+      color: #58a6ff;
+      font-weight: bold;
+    }
+
+    @media screen and (max-width: 768px) {
+      .setka_funkciy {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="verhnee_menu">
+    <a href="index.html" class="logo">&gt; boterbro_dev</a>
+    <nav class="ssylki_menu">
+      <a href="index.html#about">Обо мне</a>
+      <a href="index.html#projects">Проекты</a>
+      <a href="index.html#drone">FPV Сетап</a>
+    </nav>
+  </header>
+
+  <main class="stranica_proekta">
+
+    <div class="shapka_proekta">
+      <h1>Motivi — Трекер калистеники и набора массы</h1>
+      <p class="podzagolovok_proekta">Легкое Android-приложение на 2 МБ без серверов, регистрации и навязчивых подписок.</p>
+      
+      <img src="images/motivi_full.jpg" alt="Motivi Android App" class="bolshoe_foto">
+
+      <p class="vvodka_tekst">Большинство фитнес-трекеров перегружены десятками лишних экранов, требуют обязательную регистрацию и при пропуске занятия зажигают красный индикатор провала, отбивая желание тренироваться. <strong>Motivi</strong> создавался как честный, минималистичный инструмент под реальные задачи дома и на площадке: следить за прогрессией в работе с собственным весом и вовремя закрывать дневной профицит калорий.</p>
+
+      <p class="vvodka_tekst">Приложение не наказывает за пропуски, позволяет сделать быструю пятиминутную разминку в загруженный день, чтобы не рвать цепочку, и хранит всю историю строго локально в памяти телефона.</p>
+
+      <div class="principy_blok">
+        Весь интерфейс сверстан на веб-технологиях и упакован в нативную оболочку Android — благодаря этому APK весит около двух мегабайт, работает мгновенно и не зависит от интернета.
+      </div>
+    </div>
+
+    <div class="polniy_blok">
+      <h3>Основные разделы и возможности</h3>
+      <div class="setka_funkciy">
+        <div class="karta_funkcii">
+          <h4>1. Гибкие тренировки (5 / 15 / 45 мин)</h4>
+          <p>Программа разбита на сплит по дням недели (жим, тяга, ноги и кор) с тремя вариантами длительности. В подходах сразу виден прошлый результат как ориентир, а новые личные рекорды фиксируются автоматически.</p>
+        </div>
+
+        <div class="karta_funkcii">
+          <h4>2. Рацион на массу до 3500 ккал</h4>
+          <p>Учет шести приемов пищи с базовыми продуктами, шкала прогресса до дневной цели по калориям и воде, встроенный список покупок с чекбоксами и простые рецепты для мультиварки.</p>
+        </div>
+
+        <div class="karta_funkcii">
+          <h4>3. Тепловой календарь и графики</h4>
+          <p>Визуальная карта активности на 365 дней, свайп-календарь месяца и наглядные графики изменения собственного веса, калорийности и силовых показателей за неделю, месяц или год.</p>
+        </div>
+
+        <div class="karta_funkcii">
+          <h4>4. Система стриков и достижений</h4>
+          <p>Счетчик непрерывных дней подряд, многоуровневые награды за прогресс в подтягиваниях или наборе веса и праздничная анимация при закрытии дневной нормы.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="polniy_blok">
+      <h3>Гибридная архитектура и нативные функции</h3>
+      <ul class="arhitektura_spisok">
+        <li><span>Нативная оболочка:</span> контейнер на Kotlin под Android 7.0+ с двусторонним мостом для связи веб-интерфейса и системных API.</li>
+        <li><span>Точные уведомления:</span> системный планировщик AlarmManager вовремя напоминает о тренировке вечером, приеме пищи и воскресном взвешивании даже в режиме энергосбережения.</li>
+        <li><span>Автономность и приватность:</span> все записи сохраняются в localStorage устройства без отправки на внешние серверы.</li>
+      </ul>
+    </div>
+
+    <div class="panel_knopok">
+      <a href="index.html#projects" class="knopka_nazad">&larr; Назад к проектам</a>
+      <a href="https://github.com/boterbro/Motivi" target="_blank" class="knopka_git">Открыть проект Motivi на GitHub &rarr;</a>
+    </div>
+
+  </main>
+
+  <footer class="podval">
+    <span>&copy; 2026 boterbro</span>
+  </footer>
+
+</body>
+</html>

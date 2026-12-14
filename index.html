@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>boterbro // Портфолио</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="verhnee_menu">
+    <a href="#top" class="logo">&gt; boterbro_dev</a>
+    <nav class="ssylki_menu">
+      <a href="#about">Обо мне</a>
+      <a href="#projects">Проекты</a>
+      <a href="#drone">FPV Сетап</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <div class="glavnaya_setka" id="top">
+    
+    <section class="blok_hero">
+      <h1>Привет, я Александр</h1>
+      <p>Студент 2 курса ННГУ (Информационная безопасность). Пишу бэкенды, Telegram Mini Apps и Android-утилиты, программирую микроконтроллеры ESP32 и собираю и пилотирую гоночные FPV-дроны.</p>
+      <a href="https://github.com/boterbro" target="_blank" class="knopka_git">Профиль на GitHub</a>
+    </section>
+
+    <section class="sekciya" id="about">
+      <h2 class="zagolovok_sekcii">Обо мне</h2>
+      <div class="setka_info">
+        <div class="kartochka_info">
+          <h3>Учеба, безопасность и разработка</h3>
+          <p>Учусь на 2 курсе в ННГУ им. Н.И. Лобачевского на направлении «Информационная безопасность». Учеба дает базу по програмированию и устройству сетей, которую я сразу стараюсь применять в своих проектах — например, при реализации серверной проверки подписей Telegram API или серверной части мозга робота.</p>
+          <p>Мне интересен полный цикл создания продукта: от проектирования архитектуры и работы с железом до сборки готового приложения, которым удобно пользоваться каждый день. Не люблю раздутые фреймворки там, где задачу можно решить компактно и надежно — будь то локальное Android-приложение на 2 МБ или автономный робот-компаньон на микроконтроллере.</p>
+          <p>Помимо кода много времени уделяю железу: пайке, 3D-печати корпусов и настройке полетных контроллеров и пилотированию FPV-дронов.</p>
+        </div>
+                <div class="kartochka_info">
+          <h3>Инструменты</h3>
+          <div class="spisok_steka">
+            <span class="teg">C++</span>
+            <span class="teg">Python</span>
+            <span class="teg">Android</span>
+            <span class="teg">HTML</span>
+            <span class="teg">ESP32-S3</span>
+            <span class="teg">Git / Linux</span>
+            <span class="teg">Betaflight</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="sekciya" id="projects">
+      <h2 class="zagolovok_sekcii">Мои проекты</h2>
+      <div class="setka_proektov">
+        
+        <div class="kartochka_proekta">
+          <img src="images/aura.jpg" alt="Aura Bot" class="kartinka_proekta">
+          <div class="telo_kartochki">
+            <div>
+              <h3>Aura Bot</h3>
+              <p>Автономный настольный ИИ-компаньон с физическим телом на ESP32-S3. Видит через камеру, следит за лицом на сервоприводах, общается голосом, хранит долговременную память в Obsidian и управляет ПК.</p>
+            </div>
+            <div class="niz_kartochki">
+              <span class="yazyk">C++ / Python</span>
+              <a href="aura.html" class="ssylka_podrobnee">Подробнее &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="kartochka_proekta">
+          <img src="images/bunker.jpg" alt="Бункер Mini App" class="kartinka_proekta">
+          <div class="telo_kartochki">
+            <div>
+              <h3>Бункер (Telegram Mini App)</h3>
+              <p>Геймифицированный таск-трекер с элементами выживания. Выполняешь реальные дела — зарабатываешь монеты на еду, воду и противогаз, чтобы пережить 15 случайных аварий в подземном убежище.</p>
+            </div>
+            <div class="niz_kartochki">
+              <span class="yazyk">Python / Mini App</span>
+              <a href="bunker.html" class="ssylka_podrobnee">Подробнее &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="kartochka_proekta">
+          <img src="images/motivi.jpg" alt="Motivi Android" class="kartinka_proekta">
+          <div class="telo_kartochki">
+            <div>
+              <h3>Motivi</h3>
+              <p>Минималистичный Android-трекер для калистеники и набора массы без серверов и подписок. Программа тренировок на 5/15/45 минут, контроль рациона до 3500 ккал и тепловой календарь прогресса на год.</p>
+            </div>
+            <div class="niz_kartochki">
+              <span class="yazyk">Android / HTML</span>
+              <a href="motivi.html" class="ssylka_podrobnee">Подробнее &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="sekciya" id="drone">
+      <h2 class="zagolovok_sekcii">Хобби: Сборка и пилотирование FPV-дрона</h2>
+      <div class="konteyner_drona">
+        <div class="setka_drona" style="margin-bottom: 0;">
+          <img src="images/drone.jpg" alt="FPV дрон Meteor75 Pro" class="foto_drona">
+          <div>
+            <h3 style="color: #ffffff; margin-bottom: 12px;">Кастомный вуп для гонок и фристайла</h3>
+            <p style="color: #8b949e; margin-bottom: 15px;">Сборка на базе 75-миллиметровой рамы, заточенная под быстрые полеты и маневры. Установлены высокооборотистые моторы и облегченная канопа с агрессивным углом наклона камеры, а аналоговый видеолинк дает минимальную задержку сигнала при управлении.</p>
+            <ul class="spisok_spekov">
+              <li><span>Рама:</span> BetaFPV Meteor75 Pro (75 мм)</li>
+              <li><span>Моторы:</span> 0702 30000KV (высокооборотистый сетап под 1S)</li>
+              <li><span>Канопа:</span> Облегченная, фиксированный угол камеры 45°</li>
+              <li><span>Видеолинк:</span> Аналоговый 5.8 ГГц</li>
+              <li><span>Питание:</span> Аккумуляторы BetaFPV Lava 550mAh 1S</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="podval" id="contacts">
+      <span>&copy; 2026 boterbro</span>
+      <span>|</span>
+      <a href="https://github.com" target="_blank">GitHub</a>
+      <span>|</span>
+      <a href="#top">Наверх &uarr;</a>
+    </footer>
+
+  </div>
+
+</body>
+</html>

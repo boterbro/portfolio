@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Bot // Настольный ИИ-компаньон</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .prezentaciya_vvodka {
+      font-size: 17px;
+      color: #e6edf3;
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+
+    .citatnik {
+      border-left: 4px solid #238636;
+      background-color: #0d1117;
+      padding: 16px 20px;
+      margin: 20px 0;
+      border-radius: 0 6px 6px 0;
+      color: #8b949e;
+      font-style: italic;
+    }
+
+    .tablica_zheleza {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .tablica_zheleza th,
+    .tablica_zheleza td {
+      border: 1px solid #30363d;
+      padding: 12px 14px;
+      text-align: left;
+    }
+
+    .tablica_zheleza th {
+      background-color: #0d1117;
+      color: #58a6ff;
+    }
+
+    .tablica_zheleza tr:nth-child(even) {
+      background-color: #0d1117;
+    }
+
+    .shema_tekst {
+      background-color: #090c10;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 18px;
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+      color: #7ee787;
+      overflow-x: auto;
+      margin: 15px 0;
+      line-height: 1.4;
+    }
+
+    .fishki_spisok {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 15px;
+    }
+
+    .fishka_karta {
+      background-color: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 18px;
+    }
+
+    .fishka_karta h4 {
+      color: #7ee787;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .fishka_karta p {
+      font-size: 14px;
+      color: #8b949e;
+      margin: 0;
+    }
+
+    @media screen and (max-width: 768px) {
+      .fishki_spisok {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="verhnee_menu">
+    <a href="index.html" class="logo">&gt; boterbro_dev</a>
+    <nav class="ssylki_menu">
+      <a href="index.html#about">Обо мне</a>
+      <a href="index.html#projects">Проекты</a>
+      <a href="index.html#drone">FPV Сетап</a>
+    </nav>
+  </header>
+
+  <main class="stranica_proekta">
+    
+    <!-- Презентационный блок -->
+    <div class="shapka_proekta">
+      <h1>Aura Bot — Настольный ИИ-компаньон и физический аватар</h1>
+      <p class="podzagolovok_proekta">Автономный локальный нейросетевой агент, который живет на рабочем столе, видит комнату, узнает людей и управляет компьютером.</p>
+      
+      <img src="images/aura_full.jpg" alt="Aura Bot" class="bolshoe_foto">
+
+      <p class="prezentaciya_vvodka">Большинство коммерческих роботов-игрушек разочаровывают через пару дней: они заперты в закрытых прошивках, привязаны к облакам производителя и умеют только крутить глазами по десятку зашитых скриптов. <strong>Aura Bot</strong> создавался как полная противоположность — открытый, живой и умный напарник на рабочем столе, которого можно настраивать и дорабатывать под себя.</p>
+
+      <p class="prezentaciya_vvodka">Вдохновением послужили сразу три идеи: эмоциональность и характер маленького <em>Anki Cozmo</em>, компактный настольный формат с дисплеем-лицом от <em>StackChan</em> и проактивность <em>Джарвиса</em>, который не просто отвечает на вопросы, а реально помогает в работе за компьютером.</p>
+
+      <div class="citatnik">
+        Главная инженерная фишка проекта — полное разделение «Тела» и «Мозга». Компактный корпус на базе микроконтроллера собирает звук, видео и отвечает за моторику, а тяжелые нейросети крутятся на домашнем ПК. Если компьютер выключен, робот не превращается в бесполезную коробку — за 10 секунд он сам переключается на облачные API и продолжает общаться как автономный питомец.
+      </div>
+    </div>
+
+    <!-- Как устроена система -->
+    <div class="polniy_blok">
+      <h3>Двухрежимная архитектура: «Супер-Агент» и «Автономный Питомец»</h3>
+      <p>Связь между платой на столе и сервером на компьютере построена по Wi-Fi через связку HTTP MJPEG (для видеопотока 320x240 @ 15fps) и постоянного WebSocket-канала (для передачи звука PCM 16kHz, координат трекинга и команд управления):</p>
+
+      <div class="shema_tekst">
+[ESP32-S3-CAM: Тело]  ---(HTTP MJPEG видео)--->  [Сервер ПК: YOLOv8 + Moondream2]
+        ▲                                                      │
+        │                                             (Локальная LLM + RAG)
+        └────(WebSocket: звук, эмоции, серво)──────────────────┘
+                                                               │
+                 (Если ПК выключен > 10 сек -> Автопереключение на Groq / DeepSeek API)
+      </div>
+
+      <ul>
+        <li><strong>Режим «Супер-Агент» (когда ПК включен):</strong> работают локальные языковые модели (Qwen 2.5 / Llama 3 через Ollama), быстрое распознавание речи Faster-Whisper, компьютерное зрение YOLOv8 и полная автоматизация операционной системы.</li>
+        <li><strong>Режим «Автономный Питомец» (когда ПК выключен):</strong> при таймауте связи ESP32-S3 напрямую стучится в облачные API по Wi-Fi, а мимика и движения головы генерируются процедурными алгоритмами прямо на микроконтроллере.</li>
+      </ul>
+    </div>
+
+    <!-- Таблица железа -->
+    <div class="polniy_blok">
+      <h3>Аппаратная платформа (Hardware Spec)</h3>
+      <p>Все компоненты подбирались с расчетом на доступность, высокую производительность и отсутствие конфликтов на шинах данных:</p>
+
+      <table class="tablica_zheleza">
+        <thead>
+          <tr>
+            <th>Узел</th>
+            <th>Компонент</th>
+            <th>Подключение / Параметры</th>
+            <th>Роль в системе</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Мозговой центр платы</strong></td>
+            <td>ESP32-S3-CAM N16R8</td>
+            <td>16MB Flash, 8MB Octal PSRAM</td>
+            <td>Обработка потоков, Wi-Fi, управление периферией</td>
+          </tr>
+          <tr>
+            <td><strong>Лицо и эмоции</strong></td>
+            <td>2.4" TFT ILI9341</td>
+            <td>SPI (240x320)</td>
+            <td>Отрисовка анимированных глаз и мимики через спрайты</td>
+          </tr>
+          <tr>
+            <td><strong>Зрение</strong></td>
+            <td>Камера OV5640 / OV2640</td>
+            <td>DVP Parallel Bus (длинный шлейф)</td>
+            <td>Потоковое видео, поиск лиц, анализ предметов на столе</td>
+          </tr>
+          <tr>
+            <td><strong>Слух и голос</strong></td>
+            <td>INMP441 + MAX98357A</td>
+            <td>Две независимые шины I2S (3W)</td>
+            <td>Захват речи по комнате и воспроизведение голоса</td>
+          </tr>
+          <tr>
+            <td><strong>Механика головы</strong></td>
+            <td>2 × EMAX ES08MA II</td>
+            <td>PWM (Yaw и Pitch)</td>
+            <td>Плавные повороты и наклоны головы на металлических редукторах</td>
+          </tr>
+          <tr>
+            <td><strong>Питание</strong></td>
+            <td>USB Type-C 5V/2A + 1000мкФ</td>
+            <td>Раздельные линии 5V</td>
+            <td>Защита микроконтроллера от просадок при рывках сервоприводов</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Ключевые возможности -->
+    <div class="polniy_blok">
+      <h3>Что умеет Aura Bot на практике</h3>
+      <div class="fishki_spisok">
+        <div class="fishka_karta">
+          <h4>1. Живой голосовой диалог</h4>
+          <p>Активируется по ключевому слову («Аура» или «Джарвис»). Озвучка ответа начинается через 1.5–2.5 секунды благодаря потоковому TTS (Piper / XTTS), а для передачи настроения робот использует неречевые звуки — смех, вздохи, мурлыканье и сигналы в стиле R2-D2.</p>
+        </div>
+
+        <div class="fishka_karta">
+          <h4>2. Слежение за лицом и Face ID</h4>
+          <p>Нейросеть YOLOv8 в реальном времени находит лицо человека в кадре, вычисляет углы для сервоприводов и синхронно смещает зрачки на дисплее. Знакомых людей робот узнает и заносит в базу, а при виде незнакомца проявляет настороженность.</p>
+        </div>
+
+        <div class="fishka_karta">
+          <h4>3. Долговременная память (Obsidian + RAG)</h4>
+          <p>Все события, заметки о людях и найденные на столе предметы логируются в обычные Markdown-файлы внутри Obsidian Vault. Векторный поиск ChromaDB подтягивает в контекст диалога только нужные факты, поэтому робот помнит прошлые разговоры недельной давности.</p>
+        </div>
+
+        <div class="fishka_karta">
+          <h4>4. Управление ПК и режим сна</h4>
+          <p>По голосовой команде Aura переключает музыку, открывает нужные программы, считывает информацию с экрана и может менять собственные настройки. С 23:00 до 07:00 робот уходит в «глубокий сон»: гасит экран и снимает питание с сервоприводов, чтобы не шуметь ночью.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Перспективы -->
+    <div class="polniy_blok">
+      <h3>Модульность и развитие проекта</h3>
+      <p>Конструкция Aura Bot спроектирована как открытая платформа для экспериментов. В архитектуру уже заложена возможность подключения внешнего манипулятора на драйвере PCA9685 (чтобы робот мог двигать предметы на столе), переход на шагающую платформу из 8–12 сервоприводов и прямая интеграция с умным домом через Home Assistant.</p>
+      <p>В репозитории на GitHub выложены исходники прошивки на C++ (PlatformIO), серверное ядро на Python и полная техническая документация по сборке.</p>
+    </div>
+
+    <div class="panel_knopok">
+      <a href="index.html#projects" class="knopka_nazad">&larr; Назад к проектам</a>
+      <a href="https://github.com/boterbro/aura_bot_iRL" target="_blank" class="knopka_git">Открыть репозиторий Aura Bot на GitHub &rarr;</a>
+    </div>
+
+  </main>
+
+  <footer class="podval">
+    <span>&copy; 2026 boterbro</span>
+  </footer>
+
+</body>
+</html>
